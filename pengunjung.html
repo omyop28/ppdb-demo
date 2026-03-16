@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pengunjung PPDB Sekolah</title>
+    <link rel="stylesheet" href="assets/css/pengunjung.css" />
+    <link rel="stylesheet" href="assets/css/animasi.css" />
+  </head>
+  <body>
+    <section class="hero">
+      <div class="container">
+        <div class="badge reveal delay-1">PPDB Online</div>
+        <h1 class="reveal delay-2">Pendidikan Mulai Dari SD, SMP & SMA</h1>
+        <p class="reveal delay-3">
+          Halaman ini digunakan calon peserta didik untuk melihat persyaratan,
+          mengisi formulir pendaftaran, dan mengunggah dokumen persyaratan PPDB.
+        </p>
+      </div>
+    </section>
+
+    <main class="container">
+      <div class="grid">
+        <div class="card reveal reveal-card delay-1">
+          <h2>Persyaratan Pendaftaran</h2>
+          <ol class="requirement-list">
+            <li class="reveal delay-1">
+              Mengisi formulir pendaftaran secara lengkap.
+            </li>
+            <li class="reveal delay-2">
+              Upload PDF <strong>Kartu Keluarga</strong>.
+            </li>
+            <li class="reveal delay-3">
+              Upload PDF <strong>Akta Kelahiran</strong>.
+            </li>
+            <li class="reveal delay-4">
+              Upload PDF <strong>Ijazah SMP / SKL</strong>.
+            </li>
+            <li class="reveal delay-5">
+              Upload <strong>Pas Foto</strong> Terbaru.
+            </li>
+            <li class="reveal delay-6">
+              Upload <strong>Rapor PDF</strong> jika diminta oleh sekolah.
+            </li>
+            <li class="reveal delay-6">
+              Kartu bantuan seperti <strong>KIP</strong> bersifat opsional jika
+              ada, jika tidak ada, tidak apa-apa.
+            </li>
+          </ol>
+
+          <div class="note reveal delay-3">
+            <strong>Catatan:</strong> aplikasi ini hanya versi demo untuk uji
+            coba, jika pihak sekolah setuju maka akan dibuat lebih bagus &
+            profesional. <em>nama file</em> untuk simulasi.
+          </div>
+        </div>
+
+        <div class="card reveal reveal-card delay-2">
+          <h2>Formulir Pendaftaran</h2>
+
+          <form id="ppdbForm">
+            <div class="section-title reveal delay-1">
+              Silahkan Isi Data Peserta
+            </div>
+
+            <div class="reveal delay-1">
+              <label for="namaLengkap">Nama Lengkap</label>
+              <input type="text" id="namaLengkap" required />
+            </div>
+
+            <div class="reveal delay-2">
+              <label for="nisn">NISN</label>
+              <input type="text" id="nisn" required />
+            </div>
+
+            <div class="reveal delay-3">
+              <label for="nik">NIK</label>
+              <input type="text" id="nik" required />
+            </div>
+
+            <div class="reveal delay-4">
+              <label for="jenisKelamin">Jenis Kelamin</label>
+              <select id="jenisKelamin" required>
+                <option value="">Pilih</option>
+                <option value="Laki-laki">Laki-laki</option>
+                <option value="Perempuan">Perempuan</option>
+              </select>
+            </div>
+
+            <div class="reveal delay-5">
+              <label for="tempatLahir">Tempat Lahir</label>
+              <input type="text" id="tempatLahir" required />
+            </div>
+
+            <div class="reveal delay-6">
+              <label for="tanggalLahir">Tanggal Lahir</label>
+              <input type="date" id="tanggalLahir" required />
+            </div>
+
+            <div class="reveal delay-1">
+              <label for="asalSekolah">Asal Sekolah/SMP</label>
+              <input type="text" id="asalSekolah" required />
+            </div>
+
+            <div class="reveal delay-2">
+              <label for="tahunLulus">Tahun Lulus</label>
+              <input type="number" id="tahunLulus" required />
+            </div>
+
+            <div class="reveal delay-3">
+              <label for="jurusan">Pilihan Jurusan</label>
+              <select id="jurusan" required>
+                <option value="">Pilih Jurusan</option>
+                <option value="Teknik Komputer dan Jaringan">
+                  Teknik Komputer dan Jaringan
+                </option>
+                <option value="Teknik Kendaraan Ringan">
+                  Teknik Kendaraan Ringan
+                </option>
+                <option value="Teknik Instalasi Tenaga Listrik">
+                  Teknik Instalasi Tenaga Listrik
+                </option>
+                <option value="Teknik Sepeda Motor">Teknik Sepeda Motor</option>
+                <option value="Desain Pemodelan dan Informasi Bangunan">
+                  Desain Pemodelan dan Informasi Bangunan
+                </option>
+              </select>
+            </div>
+
+            <div class="reveal delay-4">
+              <label for="noHp">No. HP / WhatsApp</label>
+              <input type="text" id="noHp" required />
+            </div>
+
+            <div class="full reveal delay-5">
+              <label for="namaOrtu">Nama Orang Tua / Wali</label>
+              <input type="text" id="namaOrtu" required />
+            </div>
+
+            <div class="full reveal delay-6">
+              <label for="alamat">Alamat Lengkap</label>
+              <textarea id="alamat" required></textarea>
+            </div>
+
+            <div class="section-title reveal delay-1">Upload Dokumen</div>
+
+            <div class="doc-grid">
+              <div class="doc-item reveal delay-1">
+                <label for="docKK">Kartu Keluarga</label>
+                <input type="file" id="docKK" required />
+              </div>
+
+              <div class="doc-item reveal delay-2">
+                <label for="docAkta">Akta Kelahiran</label>
+                <input type="file" id="docAkta" required />
+              </div>
+
+              <div class="doc-item reveal delay-3">
+                <label for="docIjazah">Ijazah / SKL</label>
+                <input type="file" id="docIjazah" required />
+              </div>
+
+              <div class="doc-item reveal delay-4">
+                <label for="docPasFoto">Pas Foto</label>
+                <input type="file" id="docPasFoto" required />
+              </div>
+
+              <div class="doc-item reveal delay-5">
+                <label for="docRapor">Rapor</label>
+                <input type="file" id="docRapor" required />
+              </div>
+
+              <div class="doc-item reveal delay-6">
+                <label for="docKip">KIP / PKH (Opsional)</label>
+                <input type="file" id="docKip" />
+              </div>
+            </div>
+
+            <div class="actions reveal delay-3">
+              <button type="submit" class="btn btn-primary">
+                Kirim Pendaftaran
+              </button>
+              <button type="reset" class="btn btn-secondary">Reset Form</button>
+            </div>
+          </form>
+
+          <div id="resultBox" class="result reveal delay-4"></div>
+        </div>
+      </div>
+
+      <div class="card reveal reveal-card delay-3" id="statusCard">
+        <h2>Status Data Terakhir</h2>
+        <div id="lastData" class="small">
+          Belum ada data pendaftaran dari browser ini.
+        </div>
+      </div>
+
+      <div class="footer-note reveal delay-4">
+        Demo PPDB Online Untuk Pendidikan Tahun 2026
+      </div>
+    </main>
+
+    <script src="assets/js/pengunjung.js"></script>
+    <script src="assets/js/animasi.js"></script>
+  </body>
+</html>

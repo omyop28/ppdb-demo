@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin PPDB Sekolah</title>
+    <link rel="stylesheet" href="assets/css/admin.css" />
+    <link rel="stylesheet" href="assets/css/animasi.css" />
+  </head>
+  <body>
+    <section class="topbar">
+      <div class="container">
+        <h1 class="reveal delay-1">Admin PPDB</h1>
+        <p class="reveal delay-2">Aplikasi PPDB Sekolah</p>
+      </div>
+    </section>
+
+    <main class="container">
+      <section class="stats">
+        <div class="card reveal reveal-card delay-1">
+          <div class="stat-title">Total Pendaftar</div>
+          <div class="stat-value" id="statTotal">0</div>
+        </div>
+        <div class="card reveal reveal-card delay-2">
+          <div class="stat-title">Menunggu Verifikasi</div>
+          <div class="stat-value" id="statWait">0</div>
+        </div>
+        <div class="card reveal reveal-card delay-3">
+          <div class="stat-title">Diterima</div>
+          <div class="stat-value" id="statAccept">0</div>
+        </div>
+        <div class="card reveal reveal-card delay-4">
+          <div class="stat-title">Ditolak</div>
+          <div class="stat-value" id="statReject">0</div>
+        </div>
+      </section>
+
+      <section class="layout">
+        <div class="card reveal reveal-card delay-1">
+          <h2 class="reveal delay-1">Form Admin</h2>
+          <div class="small reveal delay-2">
+            Bisa dipakai untuk tambah data manual atau edit data pendaftar.
+          </div>
+          <br />
+
+          <form id="adminForm">
+            <input type="hidden" id="formId" />
+
+            <div class="group reveal delay-1">
+              <label>Nomor Pendaftaran</label>
+              <input
+                type="text"
+                id="nomorPendaftaran"
+                placeholder="Auto jika kosong"
+              />
+            </div>
+
+            <div class="group reveal delay-2">
+              <label>Nama Lengkap</label>
+              <input type="text" id="namaLengkap" required />
+            </div>
+
+            <div class="group reveal delay-3">
+              <label>NISN</label>
+              <input type="text" id="nisn" required />
+            </div>
+
+            <div class="group reveal delay-4">
+              <label>Jurusan</label>
+              <select id="jurusan" required>
+                <option value="">Pilih Jurusan</option>
+                <option value="Teknik Komputer dan Jaringan">
+                  Teknik Komputer dan Jaringan
+                </option>
+                <option value="Teknik Kendaraan Ringan">
+                  Teknik Kendaraan Ringan
+                </option>
+                <option value="Teknik Instalasi Tenaga Listrik">
+                  Teknik Instalasi Tenaga Listrik
+                </option>
+                <option value="Teknik Sepeda Motor">Teknik Sepeda Motor</option>
+                <option value="Desain Pemodelan dan Informasi Bangunan">
+                  Desain Pemodelan dan Informasi Bangunan
+                </option>
+              </select>
+            </div>
+
+            <div class="group reveal delay-5">
+              <label>Asal Sekolah</label>
+              <input type="text" id="asalSekolah" required />
+            </div>
+
+            <div class="group reveal delay-6">
+              <label>No. HP</label>
+              <input type="text" id="noHp" required />
+            </div>
+
+            <div class="group reveal delay-1">
+              <label>Nama Orang Tua / Wali</label>
+              <input type="text" id="namaOrtu" required />
+            </div>
+
+            <div class="group reveal delay-2">
+              <label>Status</label>
+              <select id="status" required>
+                <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
+                <option value="Diterima">Diterima</option>
+                <option value="Ditolak">Ditolak</option>
+              </select>
+            </div>
+
+            <div class="group reveal delay-3">
+              <label>Alamat</label>
+              <textarea id="alamat"></textarea>
+            </div>
+
+            <div class="btn-row reveal delay-4">
+              <button type="submit" class="btn btn-primary">Simpan Data</button>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                onclick="resetForm()"
+              >
+                Reset
+              </button>
+              <button
+                type="button"
+                class="btn btn-danger"
+                onclick="clearAllData()"
+              >
+                Hapus Semua
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card reveal reveal-card delay-2">
+          <h2 class="reveal delay-1">Data Pendaftar</h2>
+
+          <div class="toolbar reveal delay-2">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Cari nama, NISN, nomor pendaftaran..."
+            />
+            <select id="filterStatus">
+              <option value="">Semua Status</option>
+              <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
+              <option value="Diterima">Diterima</option>
+              <option value="Ditolak">Ditolak</option>
+            </select>
+            <button class="btn btn-secondary" onclick="renderTable()">
+              Refresh
+            </button>
+          </div>
+
+          <div class="table-wrap reveal delay-3">
+            <table>
+              <thead>
+                <tr>
+                  <th>No. Daftar</th>
+                  <th>Peserta</th>
+                  <th>Jurusan</th>
+                  <th>Status</th>
+                  <th>Dokumen</th>
+                  <th>Tanggal</th>
+                  <th style="min-width: 150px">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="assets/js/admin.js"></script>
+    <script src="assets/js/animasi.js"></script>
+  </body>
+</html>
